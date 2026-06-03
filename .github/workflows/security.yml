@@ -61,7 +61,7 @@ jobs:
       - name: Upload SARIF as workflow artifact
         # 即使没有 security-events 权限也可下载查看
         if: always() && hashFiles('results.sarif') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: osv-scanner-sarif
           path: results.sarif

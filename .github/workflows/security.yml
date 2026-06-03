@@ -53,7 +53,7 @@ jobs:
       - name: Upload SARIF to GitHub Security
         # if: always() 保证即使 OSV-Scanner step 失败也尝试上传已生成的 SARIF
         if: always() && hashFiles('results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: results.sarif
           category: osv-scanner
